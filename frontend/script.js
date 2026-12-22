@@ -38,7 +38,7 @@ async function generate() {
 
     const image = canvas.toDataURL("image/png");
 
-    const response = await fetch("http://localhost:5500/generate", {
+    const response = await fetch("http://localhost:5000/generate", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"

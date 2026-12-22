@@ -14,10 +14,13 @@ app.add_middleware(
 class ImageRequest(BaseModel):
     image: str
 
-@app.get("/")
 
+@app.get("/")
 def home():
-    return {"message": "diffusion is running"}
+    return {
+        "message": "diffusion is running"
+        }
+
 
 @app.post("/generate")
 async def generate(request: ImageRequest):

@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-multipart
+
+opencv-python
+Pillow
+numpy
+
+torch
+torchvision
+diffusers
+transformers
+accelerate
+safetensors
+huggingface_hub
