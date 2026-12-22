@@ -32,6 +32,26 @@ function setEraser(btn) {
     btn.classList.add('active');
 }
 
+
+async function generate() {
+    const canvas = document.getElementById("board");
+
+    const image = canvas.toDataURL("image/png");
+
+    const response = await fetch("http://localhost:5500/generate", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ image: image })
+    });
+
+    const result = await response.json();
+
+    console.log(result);
+}
+
+
 canvas.addEventListener('mousedown', (e) => {
     drawing = true;
     ctx.beginPath();
