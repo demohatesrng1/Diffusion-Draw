@@ -1,2 +1,6 @@
-.venv
+venv/
+.venv/
 webview/
+__pycache__/
+.DS_Store
+output.png

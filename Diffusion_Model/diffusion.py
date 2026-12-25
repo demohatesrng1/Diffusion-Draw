@@ -1,7 +1,8 @@
 import torch
 
 from diffusers import (
-    StableDiffusionXLImg2ImgPipeline,
+    StableDiffusionXLAdapterPipeline,
+    T2IAdapter,
     UNet2DConditionModel,
     EulerDiscreteScheduler,
 )
@@ -13,6 +14,7 @@ from safetensors.torch import load_file
 base = "stabilityai/stable-diffusion-xl-base-1.0"
 repo = "ByteDance/SDXL-Lightning"
 ckpt = "sdxl_lightning_4step_unet.safetensors"
+sketch_repo = "TencentARC/t2i-adapter-sketch-sdxl-1.0"
 
 # cuda for Nvidia, mps for Mac
 if torch.cuda.is_available():
@@ -41,9 +43,18 @@ unet = unet.to(device=device, dtype=dtype)
 
 
 
-# SDXL image to image pipeline, it starts from the sketch
-pipe = StableDiffusionXLImg2ImgPipeline.from_pretrained(
+# Small model that makes SDXL follow the lines of the sketch
+adapter = T2IAdapter.from_pretrained(
+    sketch_repo,
+    torch_dtype=dtype,
+    variant="fp16"
+)
+
+
+# SDXL pipeline
+pipe = StableDiffusionXLAdapterPipeline.from_pretrained(
     base,
+    adapter=adapter,
     unet=unet,
     torch_dtype=dtype,
     variant="fp16"

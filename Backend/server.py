@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from Backend.preprocessing import read_image, find_colors
+from Backend.preprocessing import read_image, find_colors, find_lines
 from Backend.inference import generate_image
 
 app = FastAPI()
@@ -38,7 +38,8 @@ async def generate(request: ImageRequest):
         }
 
     print("Generating the image")
-    image = generate_image(sketch, colors, request.prompt)
+    lines = find_lines(sketch)
+    image = generate_image(lines, colors, request.prompt)
 
     return {
         "message": "image generated",
