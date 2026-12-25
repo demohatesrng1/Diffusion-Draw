@@ -6,12 +6,18 @@
 </head>
 <body>
     <div class="toolbar">
-        <button class="active" style="background:#e74c3c;" onclick="setColor('#e74c3c', this)">Red</button>
-        <button style="background:#24583b;" onclick="setColor('#2ecc71', this)">Green</button>
-        <button style="background:#3498db;" onclick="setColor('#3498db', this)">Blue</button>
+        <button class="active" style="background:#e74c3c;" onclick="setColor('#e74c3c', this)">Object</button>
+        <button style="background:#24583b;" onclick="setColor('#2ecc71', this)">Person</button>
+        <button style="background:#3498db;" onclick="setColor('#3498db', this)">Background</button>
         <button style="background: grey;" onclick="setEraser(this)">Eraser</button>
         <button style="background:#0b0a0a;" onclick="clearCanvas()">Clear</button>
         <button style="background:#18c592;" onclick="generate(this)">Generate</button>
+    </div>
+
+    <div class="guide">
+        <span style="color:#2ecc71;">Green = Person</span>
+        <span style="color:#3498db;">Blue = Background</span>
+        <span style="color:#e74c3c;">Red = Object</span>
     </div>
 
     <input id="prompt" placeholder="What are you drawing?">
