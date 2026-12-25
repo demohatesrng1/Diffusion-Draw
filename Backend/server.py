@@ -2,6 +2,9 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from preprocessing import read_image, find_colors
+from inference import generate_image
+
 app = FastAPI()
 
 app.add_middleware(
@@ -13,6 +16,7 @@ app.add_middleware(
 
 class ImageRequest(BaseModel):
     image: str
+    prompt: str
 
 
 @app.get("/")
@@ -23,12 +27,21 @@ def home():
 
 
 @app.post("/generate")
-async def generate(request: ImageRequest):
-    image = request.image
-
+def generate(request: ImageRequest):
     print("Converting the Received image")
+    sketch = read_image(request.image)
+    colors = find_colors(sketch)
 
-    return{
-        "message": "image received",
-        "received": True
+    if not colors:
+        return {
+            "message": "draw something first"
+        }
+
+    print("Generating the image")
+    image = generate_image(sketch, colors, request.prompt)
+
+    return {
+        "message": "image generated",
+        "colors": colors,
+        "image": image
     }

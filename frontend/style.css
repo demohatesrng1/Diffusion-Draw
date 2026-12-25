@@ -30,8 +30,29 @@ button.active {
     border-color: white;
 }
 
-canvas {
+button:disabled {
+    opacity: 0.5;
+}
+
+input {
+    width: 400px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+}
+
+.boards {
+    display: flex;
+    gap: 12px;
+}
+
+canvas, img {
+    width: 720px;
+    height: 480px;
     background: white;
     border-radius: 8px;
+}
+
+canvas {
     cursor: crosshair;
 }

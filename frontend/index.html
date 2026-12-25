@@ -11,9 +11,15 @@
         <button style="background:#3498db;" onclick="setColor('#3498db', this)">Blue</button>
         <button style="background: grey;" onclick="setEraser(this)">Eraser</button>
         <button style="background:#0b0a0a;" onclick="clearCanvas()">Clear</button>
-        <button style="background:#18c592;" onclick="generate()">Generate</button>
+        <button style="background:#18c592;" onclick="generate(this)">Generate</button>
     </div>
 
-    <canvas id="board" width="1080" height="720"></canvas>
+    <input id="prompt" placeholder="What are you drawing?">
+    <p id="status"></p>
+
+    <div class="boards">
+        <canvas id="board" width="720" height="480"></canvas>
+        <img id="result">
+    </div>
 </body>
 </html>

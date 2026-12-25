@@ -11,6 +11,7 @@ function setColor(color, btn) {
     currentColor = color;
 
     ctx.globalCompositeOperation = 'source-over';
+    ctx.lineWidth = 20;
 
     document.querySelectorAll('.toolbar button')
         .forEach(b => b.classList.remove('active'));
@@ -33,22 +34,35 @@ function setEraser(btn) {
 }
 
 
-async function generate() {
-    const canvas = document.getElementById("board");
+async function generate(btn) {
+    const status = document.getElementById("status");
+    const prompt = document.getElementById("prompt").value;
 
     const image = canvas.toDataURL("image/png");
 
-    const response = await fetch("http://localhost:5000/generate", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ image: image })
-    });
+    btn.disabled = true;
+    status.textContent = "Generating...";
 
-    const result = await response.json();
+    try {
+        const response = await fetch("http://localhost:8000/generate", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ image: image, prompt: prompt })
+        });
 
-    console.log(result);
+        const result = await response.json();
+        status.textContent = result.message;
+
+        if (result.image) {
+            document.getElementById("result").src = result.image;
+        }
+    } catch (error) {
+        status.textContent = "Something went wrong, check the server";
+    }
+
+    btn.disabled = false;
 }
 
 

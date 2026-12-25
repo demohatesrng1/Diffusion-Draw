@@ -1,7 +1,7 @@
 import torch
 
 from diffusers import (
-    StableDiffusionXLPipeline,
+    StableDiffusionXLImg2ImgPipeline,
     UNet2DConditionModel,
     EulerDiscreteScheduler,
 )
@@ -14,11 +14,15 @@ base = "stabilityai/stable-diffusion-xl-base-1.0"
 repo = "ByteDance/SDXL-Lightning"
 ckpt = "sdxl_lightning_4step_unet.safetensors"
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
-dtype = torch.float16
+# cuda for Nvidia, mps for Mac
+if torch.cuda.is_available():
+    device = "cuda"
+elif torch.backends.mps.is_available():
+    device = "mps"
+else:
+    raise RuntimeError("no gpu is available")
 
-if not torch.cuda.is_available():
-    raise RuntimeError("cuda is not available")
+dtype = torch.float16
 
 
 # Load the UNet architecture
@@ -37,8 +41,8 @@ unet = unet.to(device=device, dtype=dtype)
 
 
 
-# SDXL pipeline
-pipe = StableDiffusionXLPipeline.from_pretrained(
+# SDXL image to image pipeline, it starts from the sketch
+pipe = StableDiffusionXLImg2ImgPipeline.from_pretrained(
     base,
     unet=unet,
     torch_dtype=dtype,
@@ -52,14 +56,3 @@ pipe.scheduler = EulerDiscreteScheduler.from_config(
     pipe.scheduler.config,
     timestep_spacing="trailing"
 )
-
-
-# Generate the image
-image = pipe(
-    "A girl smiling",
-    num_inference_steps=4,
-    guidance_scale=0
-).images[0]
-
-image.save("output.png")
-print("Image generated successfully!")
